@@ -1,3 +1,44 @@
+# Byte-compiled / optimized / cache files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Distribution / packaging
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Runtime data (Seeker)
 db/
 logs/
+*.pid
 template/__pycache__/
+
+# Files generated at runtime by seeker.py / mod_*.py
+# (reproducible from the committed *_temp sources and php/, js/)
+template/*/index.html
+template/*/*_handler.php
+template/*/js/location.js
+
+# Test / coverage
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+
+# Editors / IDEs
+.vscode/
+.idea/
+*.swp
+*~
+
+# OS files
+.DS_Store
+Thumbs.db
