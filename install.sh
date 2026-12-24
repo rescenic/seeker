@@ -95,9 +95,60 @@ arch_install() {
     done
 }
 
+windows_install() {
+    echo -e '======================\nINSTALLING FOR WINDOWS\n======================\n' > "$ILOG"
+    echo -e '[!] Detected Windows (Git Bash / MSYS environment)\n'
+
+    # Resolve a working Python command
+    PY=""
+    for cand in python python3 py; do
+        if command -v "$cand" &>/dev/null; then
+            PY="$cand"
+            break
+        fi
+    done
+
+    if [ -z "$PY" ]; then
+        echo -e '[-] Python not found on PATH.'
+        echo -e '    Install from https://www.python.org/downloads/windows/'
+        echo -e '    or run:  winget install Python.Python.3.12'
+        echo -e '    Make sure "Add python.exe to PATH" is enabled during setup.\n'
+    else
+        echo -e "[+] Python found : $($PY --version 2>&1)"
+    fi
+
+    # PHP is required for Seeker's built-in web server
+    if command -v php &>/dev/null; then
+        echo -e "[+] PHP found    : $(php --version 2>&1 | head -n 1)"
+    else
+        echo -e '[-] PHP not found on PATH.'
+        echo -e '    Install from https://windows.php.net/download/'
+        echo -e '    or run:  winget install PHP.PHP'
+        echo -e '    then add the PHP folder to your PATH.\n'
+    fi
+
+    # Install Python dependencies via pip
+    if [ -n "$PY" ]; then
+        pip_pkgs="requests packaging psutil"
+        for pkg_name in $pip_pkgs; do
+            echo -ne "$pkg_name\r"
+            "$PY" -m pip install -U "$pkg_name" &>> "$ILOG"
+            status_check "$pkg_name"
+            echo -e '\n--------------------\n' >> "$ILOG"
+        done
+    fi
+}
+
 echo -e '[!] Installing Dependencies...\n'
 
-if [ -f '/etc/arch-release' ]; then
+case "$(uname -s 2>/dev/null)" in
+    MINGW*|MSYS*|CYGWIN*) IS_WINDOWS=1 ;;
+    *) IS_WINDOWS=0 ;;
+esac
+
+if [ "$IS_WINDOWS" -eq 1 ] || [ "${OS}" = "Windows_NT" ]; then
+    windows_install
+elif [ -f '/etc/arch-release' ]; then
     arch_install
 elif [ -f '/etc/fedora-release' ]; then
     fedora_install

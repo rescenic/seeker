@@ -100,6 +100,7 @@ Once your template is ready, **do not forget to propose it to the community via 
 * Termux
 * Parrot OS
 * OSX - Monterey v.12.0.1
+* Windows 10 / 11 (native, without WSL)
 
 ## Installation
 
@@ -137,6 +138,34 @@ brew install ngrok/ngrok/ngrok
 
 ngrok http 8080
 ````
+
+### Windows (without WSL)
+
+Seeker runs natively on Windows — no WSL required. You need [Python 3](https://www.python.org/downloads/windows/) and [PHP](https://windows.php.net/download/) installed and available on your `PATH`.
+
+Using **Git Bash** (runs the installer, which checks Python/PHP and installs the Python dependencies):
+
+```bash
+git clone https://github.com/thewhiteh4t/seeker.git
+cd seeker/
+./install.sh
+python seeker.py
+```
+
+Or install the dependencies manually from **PowerShell / CMD**:
+
+```bash
+git clone https://github.com/thewhiteh4t/seeker.git
+cd seeker
+pip install -U requests packaging psutil
+python seeker.py
+```
+
+To expose the server over the internet, install [ngrok](https://ngrok.com/download) and run it in a second terminal:
+
+```bash
+ngrok http 8080
+```
 
 ## Usage
 
